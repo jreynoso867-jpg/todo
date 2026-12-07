@@ -421,7 +421,8 @@ test('deadlines count down on the rows and on Up next', async () => {
   const { ctx, page } = await phone();
   const cd = id => page.textContent(`.task[data-id="${id}"] .cd`);
   assert.match(await cd('t_overdue'), /^2 days late$/);
-  assert.match(await cd('t_tomorrow'), /^in (\d+d )?\d+h( \d+m)?$|^in \d+m$/);
+  // (Tomorrow at 9:30 is "in 1d" when the tests run between 8:30 and 9:30: under an hour past a whole day.)
+  assert.match(await cd('t_tomorrow'), /^in (\d+d )?\d+h( \d+m)?$|^in \d+m$|^in 1d$/);
   assert.match(await page.textContent('#heroCdTime'), /^\d\d:\d\d:\d\d$/);
   const a = await page.textContent('#heroCdTime');
   await page.waitForFunction(was => document.querySelector('#heroCdTime').textContent !== was, a, { timeout: 5000 }); // it ticks
