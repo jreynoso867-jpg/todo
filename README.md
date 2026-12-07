@@ -12,6 +12,8 @@ A to-do list that runs on your phone and works with no signal.
 - **Home is your agenda.** What's overdue (each with a Today button, or Move all to today), today's tasks by time, the next 7 days with your important dates, and what's waiting on someone (who, for how long, and when to follow up). Nothing is out of sight: each part says how many more there are.
 - **Add from Home.** The same quick add as on Tasks, right on Home: "Call the bank tomorrow 3pm !!! #home".
 - **Putting off a repeating task keeps its schedule.** Move to today, Move to tomorrow, a swipe, Select or a drag in the week: done late, it comes back on its usual day.
+- **Skip one.** A repeating task you won't do this time: swipe it and tap Skip (where Next week was), or Skip on Up next, in the task or in the review. It goes on to its next date without being checked off, so nothing counts as done. A daily task missed yesterday comes back today.
+- **Custom repeats.** Repeat, then Custom: every 3 days, every 2 weeks on Monday and Thursday, every 2 months, or 3 weeks after it's done. Smart add reads them too: "Water the plants every 3 days", "Gym every mon and thu", "Pay taxes quarterly".
 - **Urgent and important look different.** Red means late. High priority is violet.
 - **A weekly review.** Calendar, Week, Review unfinished: each late task, each one waiting on someone and each with no date, one at a time.
 - **Done says when.** Each finished task says when it was checked off: "Done today at 3:10 PM", "Done yesterday".

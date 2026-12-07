@@ -40,7 +40,10 @@ script (a stale hash leaves the page blank), the app version, and the offline co
    per task and moves it; Home's agenda and the other cards compare a signature first).
 
 Data changes stay additive: new fields and records only (the `postponed` note on a repeating task, for example), so
-an older copy of the app reading the same records keeps working.
+an older copy of the app reading the same records keeps working. A custom repeat is the same: `repeatRule` (every N
+days, weeks on some days, months or years, or N after it's done) sits beside the plain `repeat` nearest to it, which
+older copies go by, and counts only while that `repeat` is still the one it was saved with. An update merges a nested
+object field by field, so a rule is always written whole (`days: null`, `after: false`).
 
 ## Splitting the file safely (not done yet)
 
@@ -48,8 +51,8 @@ The file is big to edit, not slow to run (see Performance). These seams already 
 
 1. **The theme engine and the phone storage layer**: already separate `<script>` blocks, and the Claude build already
    cuts the storage layer out by its marker.
-2. **The helpers that don't touch the page**: dates and repeats (`nextOccurrence`, `stepDate`, `anchorFor`,
-   `postponedFrom`), smart add (`readSmart`), money and links, the saved-file format. These could be tested in Node
+2. **The helpers that don't touch the page**: dates and repeats (`nextOccurrence`, `stepRule`, `anchorFor`,
+   `postponedFrom`, `skipDueOf`, `repeatFields`; `repeats.test.cjs` runs them straight out of `index.html`), smart add (`readSmart`), money and links, the saved-file format. These could be tested in Node
    directly; `sections.test.cjs` already runs some of them straight out of `index.html`.
 3. **The stylesheet**, along its section comments.
 4. **The app script**, along its sections: the data layer (writes, the save notes, the outbox, live data), each tab's

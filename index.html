@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oGTgpXXfyZ8keKRHacWDK9gpgQUltr9FxyGJSfIpu+A=' 'sha256-eea1bPiKSMSBfLCyOCPy1Xt+zF8HraiE7s/JmcTsIuQ=' 'sha256-81elpU6hbHoK/KrY0yt3N4Bt+81tCbUEI4GyLmFq72Y=' 'sha256-ilQDFh9JO/v58v/68vdaz6sG0/eyDW/DZvogvgGwrJo='; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self' blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-h+b1yAGKkM1fuFpm0dy9YlytzVRud49rjvh4LE3Pc4M=' 'sha256-eea1bPiKSMSBfLCyOCPy1Xt+zF8HraiE7s/JmcTsIuQ=' 'sha256-y3ktejJHNohfz095aLYBts5flEu1c6i2a7E4v31Ahew=' 'sha256-ilQDFh9JO/v58v/68vdaz6sG0/eyDW/DZvogvgGwrJo='; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self' blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -371,7 +371,7 @@ img { max-width: 100%; }
   // categories, clients, templates, the history and settings; photos stay where they are) is copied into this
   // phone's storage, next to the photos. Settings can put any copy back. A daily copy is only made when something
   // changed since the last one, and only the newest few of each kind are kept.
-  const APP_VERSION = '2.0fb88828'; // set by tools/release.cjs from the page itself, so every release takes a copy first
+  const APP_VERSION = '2.a216287f'; // set by tools/release.cjs from the page itself, so every release takes a copy first
   const KEEP = { daily: 5, upgrade: 3, restore: 3, manual: 3 };
   const dayOf = ms => { const d = new Date(ms); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
   const fnv = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36) + '.' + s.length; };
@@ -1091,6 +1091,30 @@ button:disabled { cursor: default; }
 .maker .btn-small:not(.quiet) { background: var(--solid); color: var(--on-solid); }
 .maker .btn-small.quiet { background: var(--page); }
 #catHint { margin-top: 10px; }
+/* Custom repeat, under the Repeat chips: a panel like the makers. Each row is one choice, full width. */
+.rc { display: grid; gap: 10px; margin-top: 12px; padding: 14px; border-radius: 18px; background: var(--wash); }
+.rc-row { display: flex; align-items: center; gap: 12px; }
+.rc-label { font-size: calc(16px * var(--ts)); font-weight: 700; color: var(--ink); }
+.rc-count { display: inline-flex; align-items: center; height: 44px; padding: 0 3px; border-radius: 999px; background: var(--page); }
+.rc-step { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 999px; background: none; color: var(--ink); }
+.rc-step .ico { width: 18px; height: 18px; stroke-width: 2.6; }
+.rc-step:disabled { opacity: .3; }
+.rc-num {
+  width: 2.6em; height: 44px; padding: 0; border: 0; border-radius: 12px; background: none; color: var(--ink);
+  text-align: center; font-size: calc(17px * var(--ts)); font-weight: 750; font-variant-numeric: tabular-nums;
+}
+.rc-num:focus { outline: none; box-shadow: inset 0 0 0 2px var(--ink); }
+.rc-seg { display: flex; width: 100%; }
+.rc-seg button { flex: 1 1 0; min-width: 0; height: 38px; padding: 0 6px; }
+.rc-days { display: flex; gap: 4px; }
+.rc-days button {
+  flex: 1 1 0; min-width: 0; height: 44px; padding: 0; border: 0; border-radius: 14px;
+  background: var(--page); color: var(--ink); font-size: calc(15px * var(--ts)); font-weight: 700;
+}
+.rc-days button[aria-pressed="true"] { background: var(--head); color: var(--page); }
+.rc-sum { margin: 0; font-size: calc(14px * var(--ts)); line-height: 1.4; color: var(--soft); }
+.skip-btn { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; }
+.skip-btn .ico { width: 18px; height: 18px; stroke-width: 2.4; }
 .chip-date { cursor: pointer; }
 .chip-count { font-weight: 500; opacity: .72; font-variant-numeric: tabular-nums; }
 .time-chips { margin-top: 8px; }
@@ -2380,7 +2404,7 @@ html.has-bar { scroll-padding-bottom: calc(176px + env(safe-area-inset-bottom, 0
 .sheet.c0 .btn-primary { background: var(--btn-bg, var(--grad)); color: var(--btn-fg, var(--on-accent)); box-shadow: 0 12px 26px -14px var(--glow); }
 .btn-small { border-radius: 14px; background: var(--accent); color: var(--on-accent); font-weight: 750; }
 .btn-small.quiet { background: var(--wash); color: var(--ink); }
-.seg button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.seg button[aria-pressed="true"], .rc-days button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
 .stats { padding: 18px 16px 14px; border: 1px solid var(--card-line); border-radius: var(--r-card, 26px); background: var(--card); box-shadow: var(--card-shadow); }
 .bar-tip { background: var(--raise); }
 .link-btn { font-weight: 700; }
@@ -3349,6 +3373,7 @@ html[data-tab="lists"] #paneLists[hidden], html[data-tab="calendar"] #paneCalend
         <button type="button" class="btn-hero secondary" id="heroNudge" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3.5l1.8 4.9 4.9 1.8-4.9 1.8L11 16.9l-1.8-4.9-4.9-1.8 4.9-1.8z"/><path d="M18 14.5l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z"/></svg>Write follow-up</button>
         <button type="button" class="btn-hero secondary" id="heroFocus" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6"/></svg>Focus</button>
         <button type="button" class="btn-hero secondary" id="heroLater" hidden>Move to tomorrow</button>
+        <button type="button" class="btn-hero secondary" id="heroSkip" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l8 5.5-8 5.5z"/><path d="M18 6.5v11"/></svg>Skip</button>
         <button type="button" class="btn-hero primary" id="heroAdd" disabled><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add a task</button>
       </div>
     </div>
@@ -3745,7 +3770,39 @@ html[data-tab="lists"] #paneLists[hidden], html[data-tab="calendar"] #paneCalend
           <button type="button" class="chip" data-repeat="biweekly">Every 2 weeks</button>
           <button type="button" class="chip" data-repeat="monthly">Monthly</button>
           <button type="button" class="chip" data-repeat="yearly">Yearly</button>
+          <button type="button" class="chip" id="repeatCustomChip" aria-controls="repeatCustom" aria-pressed="false">Custom</button>
         </div>
+        <div class="rc" id="repeatCustom" hidden>
+          <div class="rc-row">
+            <span class="rc-label" id="rcEveryLabel">Every</span>
+            <div class="rc-count" role="group" aria-labelledby="rcEveryLabel">
+              <button type="button" class="rc-step" id="rcLess" aria-label="One less"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
+              <input id="rcEvery" class="rc-num" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" value="1" autocomplete="off" enterkeyhint="done" aria-label="How many">
+              <button type="button" class="rc-step" id="rcMore" aria-label="One more"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>
+            </div>
+          </div>
+          <div class="seg rc-seg" role="group" aria-label="Days, weeks, months or years">
+            <button type="button" data-rc-unit="day" aria-pressed="false">Days</button>
+            <button type="button" data-rc-unit="week" aria-pressed="false">Weeks</button>
+            <button type="button" data-rc-unit="month" aria-pressed="false">Months</button>
+            <button type="button" data-rc-unit="year" aria-pressed="false">Years</button>
+          </div>
+          <div class="rc-days" id="rcDays" role="group" aria-label="On these days">
+            <button type="button" data-rc-day="0" aria-label="Sunday" aria-pressed="false">S</button>
+            <button type="button" data-rc-day="1" aria-label="Monday" aria-pressed="false">M</button>
+            <button type="button" data-rc-day="2" aria-label="Tuesday" aria-pressed="false">T</button>
+            <button type="button" data-rc-day="3" aria-label="Wednesday" aria-pressed="false">W</button>
+            <button type="button" data-rc-day="4" aria-label="Thursday" aria-pressed="false">T</button>
+            <button type="button" data-rc-day="5" aria-label="Friday" aria-pressed="false">F</button>
+            <button type="button" data-rc-day="6" aria-label="Saturday" aria-pressed="false">S</button>
+          </div>
+          <div class="seg rc-seg" role="group" aria-label="When the next one is due">
+            <button type="button" data-rc-after="0" aria-pressed="false">On schedule</button>
+            <button type="button" data-rc-after="1" aria-pressed="false">After it’s done</button>
+          </div>
+          <p class="rc-sum" id="rcSum" aria-live="polite"></p>
+        </div>
+        <button type="button" class="btn-small quiet skip-btn" id="sheetSkip" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l8 5.5-8 5.5z"/><path d="M18 6.5v11"/></svg><span id="sheetSkipText">Skip this one</span></button>
       </div>
       <div class="field">
         <div class="field-label" id="prioLabel">Priority</div>
@@ -4209,6 +4266,7 @@ html[data-tab="lists"] #paneLists[hidden], html[data-tab="calendar"] #paneCalend
       <p class="review-when" id="reviewWhen"></p>
       <div class="review-acts" role="group" aria-label="What to do with it">
         <button type="button" class="btn-small" data-review="done">Mark done</button>
+        <button type="button" class="btn-small quiet" data-review="skip" hidden>Skip</button>
         <button type="button" class="btn-small quiet" data-review="today">Today</button>
         <button type="button" class="btn-small quiet" data-review="tomorrow">Tomorrow</button>
         <button type="button" class="btn-small quiet" data-review="nextweek">Next week</button>
@@ -4514,7 +4572,7 @@ html[data-tab="lists"] #paneLists[hidden], html[data-tab="calendar"] #paneCalend
     else if (t.due === S.today) s = (t.time && minuteNow() > dueTimes(t).end ? 'Was due today' : 'Due today') + at;
     else if (t.due === addDays(S.today, 1)) s = 'Due tomorrow' + at;
     else s = `Due ${dateLabel(t.due)}` + at;
-    if (t.repeat) s += `, repeats ${REPEATS[t.repeat]}`;
+    if (t.repeat) s += `, repeats ${repeatPhrase(t)}`;
     if (t.waiting && !t.done) s = `${t.due && t.due <= S.today ? 'Follow up with' : 'Waiting on'} ${t.waiting.on} · ${s[0].toLowerCase()}${s.slice(1)}`;
     return s;
   }
@@ -4560,35 +4618,143 @@ html[data-tab="lists"] #paneLists[hidden], html[data-tab="calendar"] #paneCalend
   // Repeating tasks: checking one off creates the next one on the next date in the pattern.
   const REPEATS = { daily: 'daily', weekdays: 'on weekdays', weekly: 'weekly', biweekly: 'every 2 weeks', monthly: 'monthly', yearly: 'yearly' };
   const cleanRepeat = r => (typeof r === 'string' && Object.prototype.hasOwnProperty.call(REPEATS, r) ? r : null);
+  // Custom repeats: every N days, weeks (on the weekdays picked, or the task's own), months or years, or N of those
+  // after it's done. Stored as repeatRule: { every, unit, days, after, plain } beside a plain repeat, the nearest of the
+  // six above, which older copies of the app go by. The rule counts only while the task's repeat is still that plain
+  // one: a repeat changed by an older copy (which doesn't know the rule) wins, the way a changed date wins over a
+  // postponed note. Days are 0 (Sunday) to 6 (Saturday).
+  const REPEAT_UNITS = ['day', 'week', 'month', 'year'];
+  const PLAIN_RULES = {
+    daily: { every: 1, unit: 'day', days: null, after: false },
+    weekdays: { every: 1, unit: 'week', days: [1, 2, 3, 4, 5], after: false },
+    weekly: { every: 1, unit: 'week', days: null, after: false },
+    biweekly: { every: 2, unit: 'week', days: null, after: false },
+    monthly: { every: 1, unit: 'month', days: null, after: false },
+    yearly: { every: 1, unit: 'year', days: null, after: false },
+  };
+  function cleanRule(r) {
+    if (!r || typeof r !== 'object' || !REPEAT_UNITS.includes(r.unit)) return null;
+    const every = Number(r.every);
+    if (!Number.isInteger(every) || every < 1 || every > 99) return null;
+    const after = r.after === true;
+    const days = r.unit === 'week' && !after && Array.isArray(r.days)
+      ? [...new Set(r.days.filter(d => Number.isInteger(d) && d >= 0 && d <= 6))].sort((a, b) => a - b) : [];
+    return { every, unit: r.unit, days: days.length ? days : null, after };
+  }
+  // A stored task's custom rule, or null (none, not a rule, or no longer its pattern).
+  function ruleOf(t) {
+    const plain = cleanRepeat(t.repeat);
+    const r = t.repeatRule;
+    return plain && r && typeof r === 'object' && r.plain === plain ? cleanRule(r) : null;
+  }
+  // The pattern a task (as the page sees it) repeats by: its custom rule, or its plain repeat as a rule.
+  const ruleFor = t => (t.rule || PLAIN_RULES[t.repeat] || null);
+  // The plain repeat a rule is exactly, for a task due on `due` (one weekday, the due date's own, is Weekly), or null.
+  function plainOf(r, due) {
+    if (!r || r.after) return null;
+    if (r.unit !== 'week') return r.every === 1 ? { day: 'daily', month: 'monthly', year: 'yearly' }[r.unit] : null;
+    const ds = r.days ? r.days.join('') : '';
+    if (r.every === 1 && ds === '0123456') return 'daily';
+    if (r.every === 1 && ds === '12345') return 'weekdays';
+    const own = !r.days || (r.days.length === 1 && isYmd(due) && r.days[0] === parseYmd(due).getDay());
+    return own && r.every <= 2 ? (r.every === 1 ? 'weekly' : 'biweekly') : null;
+  }
+  // The plain repeat older copies use for a rule: the nearest one, erring on the side of sooner.
+  function fallbackOf(r) {
+    const plain = plainOf(r, null);
+    if (plain) return plain;
+    const span = r.every * { day: 1, week: 7, month: 30, year: 365 }[r.unit] / (r.days ? r.days.length : 1);
+    if (r.days && r.days.length > 1 && (r.every === 1 || span <= 3)) return r.days.every(d => d >= 1 && d <= 5) ? 'weekdays' : 'daily';
+    return span <= 3 ? 'daily' : span <= 10 ? 'weekly' : span <= 21 ? 'biweekly' : span < 365 ? 'monthly' : 'yearly';
+  }
+  // The record's own shape for a rule. Every field is always written, since an update merges into the stored one.
+  const storedRule = (r, plain) => ({ every: r.every, unit: r.unit, days: r.days ? r.days.slice() : null, after: r.after, plain });
+  // In the task sheet and smart add, a repeat is one string: a plain repeat's name, or a custom rule written out
+  // ("every:3:day", "every:2:week:14", "after:3:week"), so two can be compared as they are.
+  const ruleKey = r => `${r.after ? 'after' : 'every'}:${r.every}:${r.unit}${r.days ? ':' + r.days.join('') : ''}`;
+  function keyRule(k) {
+    if (cleanRepeat(k)) return { ...PLAIN_RULES[k] };
+    const m = typeof k === 'string' && /^(every|after):(\d{1,2}):(day|week|month|year)(?::([0-6]{1,7}))?$/.exec(k);
+    return m ? cleanRule({ every: Number(m[2]), unit: m[3], after: m[1] === 'after', days: m[4] ? [...m[4]].map(Number) : null }) : null;
+  }
+  const repeatKeyOf = t => (t.rule ? ruleKey(t.rule) : t.repeat || null);
+  // What a repeat picked in the sheet (or read by smart add) saves as, on a task due on `due`: the plain repeat when the
+  // rule is one, otherwise the nearest plain one with the rule beside it.
+  function repeatFields(key, due) {
+    const r = isYmd(due) ? keyRule(key) : null;
+    if (!r) return { repeat: null, repeatRule: null };
+    const plain = plainOf(r, due);
+    if (plain) return { repeat: plain, repeatRule: null };
+    const near = fallbackOf(r);
+    return { repeat: near, repeatRule: storedRule(r, near) };
+  }
+  // The same repeat as it comes out on that date: what the sheet shows as picked.
+  const shownKey = (key, due) => { const f = repeatFields(key, due); return f.repeatRule ? ruleKey(cleanRule(f.repeatRule)) : f.repeat; };
+  const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const DAY_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const andList = a => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`);
+  // How a custom rule reads in a sentence: "every 3 days", "every Mon, Wed and Fri", "every 2 weeks on Tuesday",
+  // "on weekends", "2 weeks after it’s done".
+  function rulePhrase(r) {
+    const units = r.every === 1 ? r.unit : `${r.every} ${r.unit}s`;
+    if (r.after) return `${r.every === 1 ? `a ${r.unit}` : units} after it’s done`;
+    if (r.unit === 'week' && r.days) {
+      const names = r.days.join('') === '06' ? 'weekends' : andList(r.days.map(d => (r.days.length > 2 ? DAY_SHORT : DAY_NAMES)[d]));
+      if (r.every > 1) return `every ${units} on ${names}`;
+      return names === 'weekends' ? 'on weekends' : `every ${names}`;
+    }
+    return `every ${units}`;
+  }
+  const repeatPhrase = t => (t.rule ? rulePhrase(t.rule) : t.repeat ? REPEATS[t.repeat] : '');
+  const keyPhrase = (key, due) => { const f = repeatFields(key, due); return f.repeatRule ? rulePhrase(cleanRule(f.repeatRule)) : f.repeat ? REPEATS[f.repeat] : ''; };
   // Monthly and yearly repeats on the 29th to 31st remember their day (repeatAnchor), so a bill due on the 31st
   // comes back on Feb 28 and then on Mar 31, instead of sliding to the 28th for good. A task that was moved to
   // another day simply repeats from its new day.
   const daysIn = (y, m) => new Date(y, m + 1, 0).getDate();
   function anchorFor(t) {
-    if (!isYmd(t.due) || (t.repeat !== 'monthly' && t.repeat !== 'yearly')) return null;
+    const r = ruleFor(t);
+    if (!isYmd(t.due) || !r || r.after || (r.unit !== 'month' && r.unit !== 'year')) return null;
     const d = parseYmd(t.due);
     const a = Number(t.repeatAnchor);
     if (Number.isInteger(a) && a > d.getDate() && a <= 31 && d.getDate() === Math.min(a, daysIn(d.getFullYear(), d.getMonth()))) return a;
     return d.getDate() > 28 ? d.getDate() : null;
   }
-  function stepDate(s, repeat, anchor) {
+  // One step along a pattern from the date s. Weeks run Monday to Sunday here, so "every 2 weeks on Sat and Sun"
+  // keeps each weekend together.
+  function stepRule(s, r, anchor) {
     const d = parseYmd(s);
-    if (repeat === 'daily') d.setDate(d.getDate() + 1);
-    else if (repeat === 'weekdays') { do { d.setDate(d.getDate() + 1); } while (d.getDay() === 0 || d.getDay() === 6); }
-    else if (repeat === 'weekly') d.setDate(d.getDate() + 7);
-    else if (repeat === 'biweekly') d.setDate(d.getDate() + 14);
-    else if (repeat === 'yearly') {
-      const day = anchor || d.getDate(), month = d.getMonth(), year = d.getFullYear() + 1;
+    const n = r.every;
+    if (r.unit === 'day') d.setDate(d.getDate() + n);
+    else if (r.unit === 'week' && r.days) {
+      const at = (d.getDay() + 6) % 7; // Monday 0 … Sunday 6
+      const picks = r.days.map(x => (x + 6) % 7).sort((a, b) => a - b);
+      const later = picks.find(p => p > at);
+      d.setDate(d.getDate() + (later !== undefined ? later - at : 7 * n - at + picks[0]));
+    }
+    else if (r.unit === 'week') d.setDate(d.getDate() + 7 * n);
+    else if (r.unit === 'year') {
+      const day = anchor || d.getDate(), month = d.getMonth(), year = d.getFullYear() + n;
       d.setFullYear(year, month, 1);
       d.setDate(Math.min(day, daysIn(year, month)));
     }
-    else if (repeat === 'monthly') {
+    else {
       const day = anchor || d.getDate();
       d.setDate(1);
-      d.setMonth(d.getMonth() + 1);
+      d.setMonth(d.getMonth() + n);
       d.setDate(Math.min(day, daysIn(d.getFullYear(), d.getMonth())));
     }
     return ymd(d);
+  }
+  // A repeat as a calendar's RRULE: '' for none, or for one that repeats after it's done (that depends on the day).
+  function rruleOf(key, due) {
+    const f = repeatFields(key, due);
+    const r = f.repeatRule ? cleanRule(f.repeatRule) : f.repeat ? PLAIN_RULES[f.repeat] : null;
+    if (!r || r.after) return '';
+    let s = 'FREQ=' + { day: 'DAILY', week: 'WEEKLY', month: 'MONTHLY', year: 'YEARLY' }[r.unit];
+    if (r.every > 1) s += ';INTERVAL=' + r.every;
+    if (r.days) s += ';BYDAY=' + r.days.map(d => ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'][d]).join(',');
+    if (r.days && r.every > 1) s += ';WKST=MO';
+    return s;
   }
   // Checklist items inside a task: [{ id, text, done }], at most 50.
   const rid = () => 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -4635,18 +4801,40 @@ html[data-tab="lists"] #paneLists[hidden], html[data-tab="calendar"] #paneCalend
     if ('postponed' in extra) before.postponed = raw.postponed && typeof raw.postponed === 'object' ? raw.postponed : null;
     return before;
   }
-  // The first date after today that fits the pattern, counted from the task's own date so a schedule never drifts.
-  function nextOccurrence(due, repeat, anchor = null) {
+  // The first date after today that fits the pattern (a rule, or a plain repeat's name), counted from the task's own
+  // date so a schedule never drifts.
+  function nextOccurrence(due, rule, anchor = null) {
+    const r = typeof rule === 'string' ? PLAIN_RULES[rule] : rule;
     let s = isYmd(due) ? due : S.today;
-    for (let i = 0; i < 1000; i++) { s = stepDate(s, repeat, anchor); if (s > S.today) break; }
+    for (let i = 0; i < 5000; i++) { s = stepRule(s, r, anchor); if (s > S.today) break; }
     return s;
+  }
+  // The series a repeating task belongs to: a postponed one counts its next date from the day it was due.
+  const seriesOf = t => (t.seriesFrom ? { ...t, due: t.seriesFrom } : t);
+  // The next one's date when a repeating task is finished today. One that repeats after it's done: that long after today.
+  function nextDueOf(t) {
+    const s = seriesOf(t);
+    const r = ruleFor(s);
+    return r.after ? stepRule(S.today, r, null) : nextOccurrence(s.due, r, anchorFor(s));
+  }
+  // Skipping one: the next date in its pattern after the day it's on, and not before today, so a daily task missed
+  // yesterday comes back today. One that repeats after it's done: that long after today (or after its date, if later).
+  function skipDueOf(t) {
+    const s = seriesOf(t);
+    const r = ruleFor(s);
+    if (r.after) return stepRule(t.due > S.today ? t.due : S.today, r, null);
+    const anchor = anchorFor(s);
+    let d = s.due;
+    for (let i = 0; i < 5000; i++) { d = stepRule(d, r, anchor); if (d > t.due && d >= S.today) break; }
+    return d;
   }
 
   /* ---------- smart add: the date, time, priority, list and repeat read out of what you type ---------- */
   // Words it reads: today, tonight, tomorrow (and tmrw), monday or this/next friday, next week,
   // this weekend, in 3 days, oct 15, 15 oct, on 10/15, on the 1st, 3pm, at 3:30, noon, 15:00, tomorrow morning,
   // !!! / !! / ! or p1-p3 or asap or urgent, #listname or a list's whole name, every day, every weekday,
-  // every monday, every other week, every month, every year.
+  // every monday, every mon and thu, every weekend, every other week, every 3 days, every month, every 2 months,
+  // every year, quarterly.
   const SMART_KEYS = ['due', 'time', 'end', 'priority', 'list', 'repeat'];
   const WEEKDAY_NAMES = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
   const WEEKDAY_SHORT = { sun: 0, mon: 1, tue: 2, tues: 2, wed: 3, thu: 4, thur: 4, thurs: 4, fri: 5, sat: 6 };
@@ -4840,6 +5028,20 @@ html[data-tab="lists"] #paneLists[hidden], html[data-tab="calendar"] #paneCalend
       return true;
     });
     scan('repeat', /\b(?:every|each)\s+(?:other|2|two)\s+weeks?\b/gi, () => once('repeat', 'biweekly'));
+    // Two or more days: "every mon and thu", "every Monday, Wednesday & Friday", "every tue/thu". The date, when none
+    // is given, is the first of them from today.
+    const dayWord = `(?:${RX.days}|${RX.short})\\.?`;
+    scan('repeat', R(`\\b(?:every|each)\\s+(${dayWord}(?:\\s*(?:,|&|\\/|\\+|\\band\\b)\\s*(?:and\\s+)?${dayWord})+)${RX.stop}`), m => {
+      const days = [...new Set((m[1].match(R(`${RX.days}|${RX.short}`)) || []).map(weekdayIndex))].sort((a, b) => a - b);
+      if (days.length < 2 || !once('repeat', ruleKey({ every: 1, unit: 'week', days, after: false }))) return false;
+      if (out.due == null) { out.due = days.map(d => nextWeekday(today, d, true)).sort()[0]; out.dueBy = 'repeat'; }
+      return true;
+    });
+    scan('repeat', /\b(?:every|each)\s+weekend\b|\bon\s+weekends\b/gi, () => {
+      if (!once('repeat', 'every:1:week:06')) return false;
+      if (out.due == null) { out.due = parseYmd(today).getDay() === 0 ? today : nextWeekday(today, 6, true); out.dueBy = 'repeat'; }
+      return true;
+    });
     scan('repeat', R(`\\b(?:every|each)\\s+(${RX.days}|${RX.short})\\.?${RX.stop}`), m => {
       if (!once('repeat', 'weekly')) return false;
       if (out.due == null) { out.due = nextWeekday(today, weekdayIndex(m[1]), true); out.dueBy = 'repeat'; }
@@ -4850,6 +5052,14 @@ html[data-tab="lists"] #paneLists[hidden], html[data-tab="calendar"] #paneCalend
     scan('repeat', /\b(?:every|each)\s+week\b/gi, () => once('repeat', 'weekly'));
     scan('repeat', /\b(?:every|each)\s+month\b/gi, () => once('repeat', 'monthly'));
     scan('repeat', /\b(?:every|each)\s+year\b/gi, () => once('repeat', 'yearly'));
+    // "every 3 days", "every other month", "every 6 weeks", "every two years".
+    scan('repeat', R(`\\b(?:every|each)\\s+(other|\\d{1,2}|${Object.keys(NUMBER_WORDS).filter(w => w.length > 2).join('|')})\\s+(days?|weeks?|months?|years?)\\b`), m => {
+      const w = m[1].toLowerCase();
+      const n = w === 'other' ? 2 : /^\d+$/.test(w) ? Number(w) : NUMBER_WORDS[w];
+      if (!(n >= 1 && n <= 99)) return false;
+      const r = { every: n, unit: m[2].toLowerCase().replace(/s$/, ''), days: null, after: false };
+      return once('repeat', plainOf(r, null) || ruleKey(r));
+    });
 
     // dates
     scan('due', R(`\\b${RX.lead}?(?:the\\s+)?day\\s+after\\s+(?:${RX.tomorrow})${RX.stop}`), () => once('due', addDays(today, 2)));
@@ -4933,8 +5143,8 @@ html[data-tab="lists"] #paneLists[hidden], html[data-tab="calendar"] #paneCalend
     for (let more = true; more;) {
       const before = spans.length;
       const rest = masked();
-      scan('repeat', R(`\\b(daily|everyday|weekly|biweekly|monthly|yearly|annually|weekdays)${RX.end}`), m =>
-        once('repeat', { everyday: 'daily', annually: 'yearly' }[m[1].toLowerCase()] || m[1].toLowerCase()), rest);
+      scan('repeat', R(`\\b(daily|everyday|weekly|biweekly|monthly|quarterly|yearly|annually|weekdays)${RX.end}`), m =>
+        once('repeat', { everyday: 'daily', annually: 'yearly', quarterly: 'every:3:month' }[m[1].toLowerCase()] || m[1].toLowerCase()), rest);
       scan('due', R(`\\b(\\d{1,2})/(\\d{1,2})${RX.end}`, 'g'), m => once('due', upcoming(today, Number(m[1]), Number(m[2]), 0)), rest);
       scan('time', R(`${RX.at}(\\d{1,2})${RX.end}`), m => once('time', toHHMM(m[1], 0, '')), rest);
       const tail = masked();
@@ -5001,7 +5211,7 @@ html[data-tab="lists"] #paneLists[hidden], html[data-tab="calendar"] #paneCalend
   function smartParts(use, v) {
     const parts = [];
     if ((use.has('due') || use.has('time') || use.has('end')) && isYmd(v.due)) parts.push(dateLabel(v.due) + (isHHMM(v.time) ? atTime({ time: v.time, end: cleanEnd(v.time, v.end) }) : ''));
-    if (use.has('repeat') && v.repeat) parts.push(`Repeats ${REPEATS[v.repeat]}`);
+    if (use.has('repeat') && v.repeat) parts.push(`Repeats ${keyPhrase(v.repeat, v.due)}`);
     if (use.has('priority') && PRIORITY[v.priority]) parts.push(`${PRIORITY[v.priority].name} priority`);
     if (use.has('list') && v.list) parts.push(nameOf(v.list));
     return parts;
@@ -5665,6 +5875,7 @@ html[data-tab="lists"] #paneLists[hidden], html[data-tab="calendar"] #paneCalend
     time: isYmd(t.due) && isHHMM(t.time) ? t.time : null,
     end: isYmd(t.due) ? cleanEnd(t.time, t.end) : null,
     repeat: isYmd(t.due) ? cleanRepeat(t.repeat) : null,
+    rule: isYmd(t.due) ? ruleOf(t) : null,
     repeatAnchor: Number.isInteger(t.repeatAnchor) ? t.repeatAnchor : null,
     seriesFrom: postponedFrom(t),
     spawnedId: typeof t.spawnedId === 'string' ? t.spawnedId : null,
@@ -6164,9 +6375,6 @@ html[data-tab="lists"] #paneLists[hidden], html[data-tab="calendar"] #paneCalend
     if (NATIVE && NATIVE.haptic(kind || (ms > 12 ? 'medium' : 'light'))) return;
     try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) { /* not allowed here */ }
   };
-  // The series a repeating task belongs to: a postponed one counts its next date from the day it was due.
-  const seriesOf = t => (t.seriesFrom ? { ...t, due: t.seriesFrom } : t);
-  const nextDueOf = t => { const s = seriesOf(t); return nextOccurrence(s.due, s.repeat, anchorFor(s)); };
   function toggleDone(id) {
     const cur = S.tasks.get(id);
     if (!cur || !writable()) return;
@@ -6248,6 +6456,7 @@ html[data-tab="lists"] #paneLists[hidden], html[data-tab="calendar"] #paneCalend
     if (t.end) copy.end = t.end;
     const anchor = anchorFor(t);
     if (anchor) copy.repeatAnchor = anchor;
+    if (t.rule) copy.repeatRule = storedRule(t.rule, t.repeat); // a custom pattern goes on with it
     if (t.photos.length) copy.photos = t.photos; // the next one keeps the photos (a label to match, a how-to)
     if (t.cats && t.cats.length) copy.cats = t.cats.slice();
     if (t.client) copy.client = t.client; // the same restaurant next time, so its report and address follow
@@ -6371,6 +6580,36 @@ html[data-tab="lists"] #paneLists[hidden], html[data-tab="calendar"] #paneCalend
     toast(message || `Moved to ${dayInSentence(due)}`, () => write('tasks/' + id, () => taskRef(id).update(before)));
   }
   const moveToTomorrow = id => moveTask(id, addDays(S.today, 1), 'Moved to tomorrow');
+  // Skip one of a repeating task: it moves on to its next date without being checked off, so nothing counts as done (no
+  // streak, no history). Its checklist starts over, as a next copy's would. Undo puts it back as it was.
+  const canSkip = t => !!(t && !t.done && t.repeat && t.due);
+  function skipChanges(t, raw) {
+    const due = skipDueOf(t);
+    const changes = { due, rank: null, postponed: null, repeatAnchor: anchorFor(seriesOf(t)) || null };
+    const before = { due: isYmd(raw.due) ? raw.due : null, rank: Number.isFinite(raw.rank) ? raw.rank : null,
+      postponed: raw.postponed && typeof raw.postponed === 'object' ? raw.postponed : null,
+      repeatAnchor: Number.isInteger(raw.repeatAnchor) ? raw.repeatAnchor : null };
+    if (t.checklist.some(i => i.done)) {
+      changes.checklist = t.checklist.map(i => ({ ...i, done: false }));
+      before.checklist = Array.isArray(raw.checklist) ? raw.checklist : [];
+    }
+    return { changes, before };
+  }
+  function skipTask(id) {
+    const cur = S.tasks.get(id);
+    if (!cur || !writable()) return;
+    const t = taskView(id, cur);
+    if (!canSkip(t)) return;
+    const { changes, before } = skipChanges(t, cur);
+    const moved = { ...cur, ...changes };
+    S.tasks.set(id, moved); // show it right away; the saved copy follows
+    render();
+    write('tasks/' + id, () => taskRef(id).update(changes)).then(ok => {
+      if (!ok && S.tasks.get(id) === moved) { S.tasks.set(id, cur); render(); }
+    });
+    buzz(8);
+    toast(`Skipped. The next one is due ${dayInSentence(changes.due)}.`, () => write('tasks/' + id, () => taskRef(id).update(before)));
+  }
   // Drag to reorder: a section's new order is saved as a rank on each of its tasks (1000, 2000, …).
   // Tasks the list filter hides keep their places; the dragged ones trade places among themselves.
   const pendingRanks = new Map(); // id -> rank still being saved, so the order holds while the writes go in
@@ -6971,14 +7210,14 @@ html[data-tab="lists"] #paneLists[hidden], html[data-tab="calendar"] #paneCalend
       const raw = S.tasks.get(id);
       if (!raw) return;
       const t = taskView(id, raw);
-      S.sheet = { mode, id, due: t.due, list: t.list, priority: t.priority, time: t.time, end: t.end, repeat: t.repeat,
+      S.sheet = { mode, id, due: t.due, list: t.list, priority: t.priority, time: t.time, end: t.end, repeat: repeatKeyOf(t), customOpen: !!t.rule,
         checklist: t.checklist.map(i => ({ ...i })), photos: t.photos.map(p => ({ ...p })), wasWaiting: !!t.waiting,
         pinned: t.pinned, po: t.po ? { ...t.po } : null, client: t.client, cats: t.cats.slice() };
       ta.value = t.title;
       na.value = t.note;
       $('#taskWaiting').value = t.waiting ? t.waiting.on : '';
     } else {
-      S.sheet = { mode: 'new', id: null, due: S.day || S.today, list: S.filter !== ALL && S.lists.has(S.filter) ? S.filter : null, priority: 0, time: null, end: null, repeat: null,
+      S.sheet = { mode: 'new', id: null, due: S.day || S.today, list: S.filter !== ALL && S.lists.has(S.filter) ? S.filter : null, priority: 0, time: null, end: null, repeat: null, customOpen: false,
         checklist: [], photos: [], wasWaiting: false, pinned: false, po: null, client: null,
         cats: S.catFilter && S.cats.has(S.catFilter) ? [S.catFilter] : [] };
       ta.value = '';
@@ -7052,7 +7291,7 @@ html[data-tab="lists"] #paneLists[hidden], html[data-tab="calendar"] #paneCalend
       priority: S.sheet ? clampPriority(S.sheet.priority) : 0,
       time: S.sheet && isYmd(S.sheet.due) && isHHMM(S.sheet.time) ? S.sheet.time : null,
       end: S.sheet && isYmd(S.sheet.due) ? cleanEnd(S.sheet.time, S.sheet.end) : null,
-      repeat: S.sheet && isYmd(S.sheet.due) ? cleanRepeat(S.sheet.repeat) : null,
+      repeat: S.sheet && isYmd(S.sheet.due) ? shownKey(S.sheet.repeat, S.sheet.due) : null,
       checklistKey: S.sheet ? checklistKey(S.sheet.checklist, $('#checkNew').value) : '[]',
       photosKey: S.sheet && S.sheet.photos ? JSON.stringify(S.sheet.photos.filter(p => !p.loading).map(p => p.id)) : '[]',
       waiting: S.sheet ? clean($('#taskWaiting').value, 60) : '',
@@ -7101,12 +7340,7 @@ html[data-tab="lists"] #paneLists[hidden], html[data-tab="calendar"] #paneCalend
   // Add to calendar: links that open Google Calendar or Outlook with the event filled in.
   // A timed task becomes a one-hour event; a task with only a date becomes an all-day event.
   function calendarEvent(v) {
-    const rrule = v.repeat === 'daily' ? 'FREQ=DAILY'
-      : v.repeat === 'weekdays' ? 'FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR'
-      : v.repeat === 'weekly' ? 'FREQ=WEEKLY'
-      : v.repeat === 'biweekly' ? 'FREQ=WEEKLY;INTERVAL=2'
-      : v.repeat === 'monthly' ? 'FREQ=MONTHLY'
-      : v.repeat === 'yearly' ? 'FREQ=YEARLY' : '';
+    const rrule = rruleOf(v.repeat, v.due);
     if (v.time) {
       const [h, m] = v.time.split(':').map(Number);
       const start = parseYmd(v.due);
@@ -7236,7 +7470,8 @@ html[data-tab="lists"] #paneLists[hidden], html[data-tab="calendar"] #paneCalend
     updateCalendarLinks();
     submitTaskSheet();
   }
-  function submitTaskSheet() {
+  // o.skip: Skip this one (a repeating task), saving the sheet's other changes with it.
+  function submitTaskSheet(o = {}) {
     const sh = S.sheet;
     if (!sh || !writable()) return;
     if (sh.uploading) { toast('Hold on, a photo is still being added.'); return; }
@@ -7257,7 +7492,8 @@ html[data-tab="lists"] #paneLists[hidden], html[data-tab="calendar"] #paneCalend
     const due = isYmd(sh.due) ? sh.due : null;
     const time = due && isHHMM(sh.time) ? sh.time : null;
     const end = cleanEnd(time, sh.end);
-    const repeat = due ? cleanRepeat(sh.repeat) : null;
+    const rf = repeatFields(sh.repeat, due);
+    const repeat = rf.repeat;
     const list = sh.list && (S.lists.has(sh.list) || sh.newLists.has(sh.list)) ? sh.list : null;
     const who = clean($('#taskWaiting').value, 60);
     const wasWaiting = sh.mode === 'edit' ? cleanWaiting((S.tasks.get(sh.id) || {}).waiting) : null;
@@ -7270,6 +7506,7 @@ html[data-tab="lists"] #paneLists[hidden], html[data-tab="calendar"] #paneCalend
     if (sh.mode === 'new') {
       const ref = db.collection('tasks').doc();
       const data = { title, note, priority, done: false, due, time, repeat, list, checklist, createdAt: Date.now(), doneAt: null };
+      if (rf.repeatRule) data.repeatRule = rf.repeatRule;
       if (end) data.end = end;
       if (photos.length) data.photos = photos;
       if (waiting) data.waiting = waiting;
@@ -7298,6 +7535,7 @@ html[data-tab="lists"] #paneLists[hidden], html[data-tab="calendar"] #paneCalend
       if (time !== (isHHMM(cur.time) ? cur.time : null)) changes.time = time;
       if (end !== cleanEnd(cur.time, cur.end)) changes.end = end;
       if (repeat !== cleanRepeat(cur.repeat)) changes.repeat = repeat;
+      if (!sameData(rf.repeatRule, cur.repeatRule === undefined ? null : cur.repeatRule)) changes.repeatRule = rf.repeatRule;
       if (JSON.stringify(checklist) !== JSON.stringify(cleanChecklist(cur.checklist))) changes.checklist = checklist;
       if ((isYmd(cur.due) ? cur.due : null) !== due) { changes.due = due; changes.rank = null; } // a new day starts a new place
       if ((cur.list || null) !== list) changes.list = list;
@@ -7309,13 +7547,20 @@ html[data-tab="lists"] #paneLists[hidden], html[data-tab="calendar"] #paneCalend
       }
       if ((typeof cur.client === 'string' ? cur.client : null) !== client) changes.client = client;
       if (JSON.stringify(cats) !== JSON.stringify(cleanCats(cur.cats))) changes.cats = cats.length ? cats : null;
-      if (('due' in changes || 'repeat' in changes) && cur.postponed) changes.postponed = null; // a new day or pattern: the schedule starts there
+      if (('due' in changes || 'repeat' in changes || 'repeatRule' in changes) && cur.postponed) changes.postponed = null; // a new day or pattern: the schedule starts there
       const nowReceived = received && cur.done !== true && !(was && was.status === 'received');
       let nextUp = null;
       if (nowReceived) {
         changes.done = true; changes.doneAt = Date.now(); changes.waiting = null; changes.spawnedId = null;
         const after = taskView(sh.id, { ...cur, ...changes });
         if (after.repeat && after.due) { nextUp = spawnNext(after); changes.spawnedId = nextUp.id; } // a standing order goes on
+      }
+      // Skip: the task as saved goes on to its next date (Undo takes back the skip, not the other changes).
+      let skipped = null;
+      if (o.skip && !nowReceived) {
+        const merged = { ...cur, ...changes };
+        const after = taskView(sh.id, merged);
+        if (canSkip(after)) { skipped = skipChanges(after, merged); Object.assign(changes, skipped.changes); }
       }
       if (!Object.keys(changes).length) return;
       if (pinned && changes.pinned) unpinOthers(sh.id);
@@ -7329,7 +7574,8 @@ html[data-tab="lists"] #paneLists[hidden], html[data-tab="calendar"] #paneCalend
         if (ok) releasePhotos(removed, [sh.id]); // photos taken off this task, unless another task still uses them
         else discardSheetPhotos(sh);
       });
-      if (!nowReceived) toast('Changes saved');
+      if (skipped) toast(`Skipped. The next one is due ${dayInSentence(changes.due)}.`, () => write('tasks/' + sh.id, () => taskRef(sh.id).update(skipped.before)));
+      else if (!nowReceived) toast('Changes saved');
     }
   }
   function renderTaskSheet() {
@@ -7381,10 +7627,17 @@ html[data-tab="lists"] #paneLists[hidden], html[data-tab="calendar"] #paneCalend
     $('#endText').textContent = end ? `Ends ${timeLabel(end)}${lengthMin(sh.time, end) && toMin(end) < toMin(sh.time) ? ' (next day)' : ''}` : 'Add end time';
     const te = $('#taskEnd');
     if (document.activeElement !== te) te.value = end || '';
-    const rep = hasDate ? cleanRepeat(sh.repeat) : null;
+    const rep = hasDate ? shownKey(sh.repeat, sh.due) : null;
+    const ownRule = hasDate && (!!sh.customOpen || (!!rep && !cleanRepeat(rep)));
     for (const b of sheet.querySelectorAll('[data-repeat]')) {
-      b.setAttribute('aria-pressed', String((cleanRepeat(b.dataset.repeat) || null) === rep));
+      b.setAttribute('aria-pressed', String(!ownRule && (cleanRepeat(b.dataset.repeat) || null) === rep));
     }
+    $('#repeatCustomChip').setAttribute('aria-pressed', String(ownRule));
+    $('#repeatCustom').hidden = !ownRule;
+    if (ownRule) renderRepeatCustom(rep);
+    const skipTo = sheetSkipDue();
+    $('#sheetSkip').hidden = !skipTo;
+    if (skipTo) $('#sheetSkipText').textContent = `Skip to ${dayInSentence(skipTo)}`;
     updateCalendarLinks();
     syncChips($('#sheetLists'),
       [...sortedLists().map(l => ({ key: l.id, label: l.name, color: l.color, pressed: sh.list === l.id })),
@@ -7397,6 +7650,75 @@ html[data-tab="lists"] #paneLists[hidden], html[data-tab="calendar"] #paneCalend
     renderMakers();
     renderSmart();
     renderStepsBtn();
+  }
+
+  // Custom repeat, in the task sheet: every N days, weeks (on the days picked), months or years, on schedule or after
+  // it's done. Each tap changes the sheet's repeat; the chips above light up when it comes out as one of them.
+  const UNIT_WORDS = { day: ['Day', 'Days'], week: ['Week', 'Weeks'], month: ['Month', 'Months'], year: ['Year', 'Years'] };
+  function renderRepeatCustom(key) {
+    const sh = S.sheet;
+    const r = keyRule(key) || { ...PLAIN_RULES.weekly };
+    const num = $('#rcEvery');
+    if (document.activeElement !== num) num.value = String(r.every);
+    $('#rcLess').disabled = r.every <= 1;
+    $('#rcMore').disabled = r.every >= 99;
+    for (const b of document.querySelectorAll('[data-rc-unit]')) {
+      b.setAttribute('aria-pressed', String(b.dataset.rcUnit === r.unit));
+      b.textContent = UNIT_WORDS[b.dataset.rcUnit][r.every === 1 ? 0 : 1];
+    }
+    $('#rcDays').hidden = r.unit !== 'week' || r.after;
+    const days = r.days || [parseYmd(sh.due).getDay()];
+    for (const b of document.querySelectorAll('[data-rc-day]')) b.setAttribute('aria-pressed', String(days.includes(Number(b.dataset.rcDay))));
+    for (const b of document.querySelectorAll('[data-rc-after]')) b.setAttribute('aria-pressed', String((b.dataset.rcAfter === '1') === r.after));
+    // What it means, with the next dates: "Repeats every 2 weeks on Monday and Thursday. Next: Thu, Dec 10, then Mon, Dec 21."
+    const says = `Repeats ${keyPhrase(key, sh.due)}`;
+    if (r.after) {
+      $('#rcSum').textContent = `${says}. Check it off on any day, and the next one is due ${r.every === 1 ? `a ${r.unit}` : `${r.every} ${r.unit}s`} later.`;
+      return;
+    }
+    const f = repeatFields(key, sh.due);
+    const view = { due: sh.due, repeat: f.repeat, rule: f.repeatRule ? cleanRule(f.repeatRule) : null };
+    const anchor = anchorFor(view);
+    const one = stepRule(sh.due, ruleFor(view), anchor);
+    $('#rcSum').textContent = `${says}. Next: ${dayInSentence(one)}, then ${dayInSentence(stepRule(one, ruleFor(view), anchor))}.`;
+  }
+  // A change to the custom repeat. A day picked or unpicked moves the task's date on to the first day picked, so the
+  // task sits on its own pattern; a repeat needs a date, so with none it starts today.
+  function setRule(change, align = false) {
+    const sh = S.sheet;
+    if (!sh || !writable()) return;
+    const keys = ['repeat'];
+    if (!isYmd(sh.due)) { sh.due = S.today; keys.push('due'); }
+    const r = cleanRule(change(keyRule(sh.repeat) || { ...PLAIN_RULES.weekly }, parseYmd(sh.due).getDay()));
+    if (!r) return;
+    sh.repeat = ruleKey(r);
+    sh.customOpen = true;
+    if (align && r.days && !r.days.includes(parseYmd(sh.due).getDay())) {
+      let d = sh.due;
+      while (!r.days.includes(parseYmd(d).getDay())) d = addDays(d, 1);
+      sh.due = d;
+      keys.push('due');
+    }
+    $('#taskDate').value = sh.due;
+    pickedByHand(...keys);
+  }
+  function pickRuleDay(day) {
+    setRule((r, own) => {
+      const was = r.unit === 'week' && r.days ? r.days : [own];
+      const days = was.includes(day) ? was.filter(d => d !== day) : [...was, day];
+      return { ...r, unit: 'week', after: false, days: days.length ? days : was }; // the last day picked stays
+    }, true);
+  }
+  // Skip from the sheet: the date it would go to, from what the sheet shows now (null when there's nothing to skip).
+  function sheetSkipDue() {
+    const sh = S.sheet;
+    const cur = sh && sh.mode === 'edit' ? S.tasks.get(sh.id) : null;
+    const due = sh && isYmd(sh.due) ? sh.due : null;
+    if (!cur || cur.done === true || !due || !writable()) return null;
+    const rf = repeatFields(sh.repeat, due);
+    const same = due === cur.due && rf.repeat === cleanRepeat(cur.repeat) && sameData(rf.repeatRule, cur.repeatRule === undefined ? null : cur.repeatRule);
+    const t = makeTaskView(sh.id, { ...cur, due, ...rf, postponed: same ? cur.postponed : null });
+    return canSkip(t) ? skipDueOf(t) : null;
   }
 
   // New list / New category, right in the task sheet: a name, a color, and it's picked for this task.
@@ -8049,9 +8371,11 @@ html[data-tab="lists"] #paneLists[hidden], html[data-tab="calendar"] #paneCalend
     const { v } = q;
     const due = isYmd(v.due) ? v.due : null;
     const list = v.list && S.lists.has(v.list) ? v.list : null;
+    const rf = repeatFields(v.repeat, due);
     const data = { title: q.title, note: '', priority: clampPriority(v.priority), done: false, due,
-      time: due && isHHMM(v.time) ? v.time : null, repeat: due ? cleanRepeat(v.repeat) : null, list,
+      time: due && isHHMM(v.time) ? v.time : null, repeat: rf.repeat, list,
       checklist: [], createdAt: Date.now(), doneAt: null };
+    if (rf.repeatRule) data.repeatRule = rf.repeatRule;
     const end = cleanEnd(data.time, v.end);
     if (end) data.end = end;
     // The category being shown goes on it too (as in the full sheet), so it doesn't vanish from view.
@@ -8250,7 +8574,7 @@ html[data-tab="lists"] #paneLists[hidden], html[data-tab="calendar"] #paneCalend
       facts.push((v.waiting ? 'Follow up ' : 'Due ') + d.toLocaleDateString('en-US', sameYear ? { weekday: 'short', month: 'short', day: 'numeric' } : { month: 'short', day: 'numeric', year: 'numeric' })
         + atTime(v));
     }
-    if (v.repeat) facts.push(`Repeats ${REPEATS[v.repeat]}`);
+    if (v.repeat) facts.push(`Repeats ${keyPhrase(v.repeat, v.due)}`);
     if (PRIORITY[v.priority]) facts.push(`${PRIORITY[v.priority].name} priority`);
     if (nameOf(v.list)) facts.push(nameOf(v.list));
     if (facts.length) lines.push(facts.join(' · '));
@@ -8336,9 +8660,11 @@ html[data-tab="lists"] #paneLists[hidden], html[data-tab="calendar"] #paneCalend
     const pending = clean($('#checkNew').value, 200);
     if (pending && checklist.length < 50) checklist.push({ id: rid(), text: pending, done: false });
     const due = isYmd(sh.due) ? sh.due : null;
+    const rf = repeatFields(sh.repeat, due);
     const data = { title, note: cleanNote($('#taskNote').value), priority: clampPriority(sh.priority), done: false, due,
-      time: due && isHHMM(sh.time) ? sh.time : null, repeat: due ? cleanRepeat(sh.repeat) : null,
+      time: due && isHHMM(sh.time) ? sh.time : null, repeat: rf.repeat,
       list: sh.list && S.lists.has(sh.list) ? sh.list : null, checklist, createdAt: Date.now(), doneAt: null };
+    if (rf.repeatRule) data.repeatRule = rf.repeatRule;
     const end = cleanEnd(data.time, sh.end);
     if (end) data.end = end;
     if (sh.client && S.clients.has(sh.client) && isJarsList(data.list)) data.client = sh.client;
@@ -9063,7 +9389,7 @@ html[data-tab="lists"] #paneLists[hidden], html[data-tab="calendar"] #paneCalend
         const r = { id: t.id, title: t.title.slice(0, 140), due: t.due, time: t.time, list: nameOf(t.list) || null, priority: t.priority };
         if (t.end) r.ends = t.end;
         if (t.waiting) r.waitingOn = t.waiting.on;
-        if (t.repeat) r.repeats = t.repeat;
+        if (t.repeat) r.repeats = repeatPhrase(t);
         if (t.checklist.length) r.checklist = `${t.checklist.filter(i => i.done).length} of ${t.checklist.length} done`;
         const note = notePreview(t.note);
         if (note) r.note = note.slice(0, 200);
@@ -9133,7 +9459,7 @@ html[data-tab="lists"] #paneLists[hidden], html[data-tab="calendar"] #paneCalend
             const upd = {};
             if (c.due !== undefined && c.due !== null) {
               const v = String(c.due);
-              if (v === 'none' || v === '') { upd.due = null; upd.time = null; upd.repeat = null; }
+              if (v === 'none' || v === '') { upd.due = null; upd.time = null; upd.repeat = null; upd.repeatRule = null; }
               else if (isYmd(v)) upd.due = v;
               else problems.push(`"${v}" is not a date`);
             }
@@ -12469,7 +12795,7 @@ html[data-tab="lists"] #paneLists[hidden], html[data-tab="calendar"] #paneCalend
   // Opened from the week planner (and for the list shown there). Each is settled with one tap (done, a day, or kept as
   // it is) through the same actions as everywhere else, so each has its Undo and a repeating task keeps its schedule.
   // The tasks to go through are the ones there when it opens; one done or deleted meanwhile is passed over.
-  const review = { ids: [], at: 0, done: 0, moved: 0, kept: 0 };
+  const review = { ids: [], at: 0, done: 0, moved: 0, kept: 0, skipped: 0 };
   const reviewKind = t => (t.waiting ? 'wait' : !t.due ? 'none' : t.due < S.today ? 'late' : null);
   function reviewList() {
     const late = [], wait = [], none = [];
@@ -12486,7 +12812,7 @@ html[data-tab="lists"] #paneLists[hidden], html[data-tab="calendar"] #paneCalend
   }
   function openReview() {
     if (!writable() || !S.tasksLoaded) return;
-    Object.assign(review, { ids: reviewList().map(t => t.id), at: 0, done: 0, moved: 0, kept: 0 });
+    Object.assign(review, { ids: reviewList().map(t => t.id), at: 0, done: 0, moved: 0, kept: 0, skipped: 0 });
     if (!review.ids.length) return;
     S.reviewOpen = true;
     const sheet = $('#reviewSheet');
@@ -12510,7 +12836,7 @@ html[data-tab="lists"] #paneLists[hidden], html[data-tab="calendar"] #paneCalend
     $('#reviewSum').hidden = !!t;
     if (!t) {
       $('#reviewPos').textContent = 'All reviewed.';
-      const parts = [review.done ? `${review.done} done` : '', review.moved ? `${review.moved} moved` : '', review.kept ? `${review.kept} kept as ${review.kept === 1 ? 'it was' : 'they were'}` : ''].filter(Boolean);
+      const parts = [review.done ? `${review.done} done` : '', review.skipped ? `${review.skipped} skipped` : '', review.moved ? `${review.moved} moved` : '', review.kept ? `${review.kept} kept as ${review.kept === 1 ? 'it was' : 'they were'}` : ''].filter(Boolean);
       $('#reviewSum').textContent = parts.length ? `${parts.join(', ')}.` : 'Nothing changed.';
       return;
     }
@@ -12524,12 +12850,16 @@ html[data-tab="lists"] #paneLists[hidden], html[data-tab="calendar"] #paneCalend
     const date = $('#reviewDate');
     date.min = S.today;
     date.value = '';
+    const skip = $('#reviewCard [data-review="skip"]');
+    skip.hidden = !canSkip(t);
+    if (!skip.hidden) skip.setAttribute('aria-label', `Skip to ${dayInSentence(skipDueOf(t))}`);
   }
   function settleReview(how, day) {
     const t = reviewTask();
     if (!t) { renderReview(); return; }
     if (how === 'open') { openTaskSheet('edit', t.id); return; }
     if (how === 'done') { checkOff(t.id); review.done++; }
+    else if (how === 'skip' && canSkip(t)) { skipTask(t.id); review.skipped++; }
     else if (how === 'keep') review.kept++;
     else if (isYmd(day) && day !== t.due) { moveTask(t.id, day, day === S.today ? 'Moved to today' : undefined); review.moved++; }
     else review.kept++;
@@ -13514,7 +13844,7 @@ html[data-tab="lists"] #paneLists[hidden], html[data-tab="calendar"] #paneCalend
     return [head, ...all.map(t => [
       t.title, nameOf(t.list), catNames(t.cats).join('; '), t.due || '', t.time ? timeLabel(t.time) : '', t.end ? timeLabel(t.end) : '',
       t.priority ? PRIORITY[t.priority].name : '', t.done ? 'Done' : t.waiting ? 'Waiting' : 'Open', t.done ? stampText(t.doneAt) : '',
-      t.repeat ? upFirst(REPEATS[t.repeat]) : '', t.waiting ? t.waiting.on : '', t.waiting && t.waiting.since ? t.waiting.since : '',
+      t.repeat ? upFirst(repeatPhrase(t)) : '', t.waiting ? t.waiting.on : '', t.waiting && t.waiting.since ? t.waiting.since : '',
       t.waiting && t.waiting.nudges ? t.waiting.nudges : '',
       t.po ? t.po.number : '', t.po ? t.po.vendor : '', t.po && t.po.eta ? t.po.eta : '', t.po ? PO_STATUS[t.po.status] : '',
       t.client ? clientView(t.client, S.clients.get(t.client)).name : '',
@@ -13633,6 +13963,9 @@ html[data-tab="lists"] #paneLists[hidden], html[data-tab="calendar"] #paneCalend
       $('#heroDoneLabel').textContent = next.done ? 'Done' : 'Mark done';
       laterBtn.hidden = next.done || !(!next.due || next.due <= S.today);
       laterBtn.disabled = !writable();
+      const skipBtn = $('#heroSkip');
+      skipBtn.hidden = !(writable() && canSkip(next));
+      if (!skipBtn.hidden) skipBtn.setAttribute('aria-label', `Skip to ${dayInSentence(skipDueOf(next))}`);
       $('#heroNudge').hidden = !(writable() && !next.done && next.waiting && next.due && next.due <= S.today); // without Claude: a ready-made draft
       $('#heroFocus').hidden = !(S.prefs.focus && writable() && !next.done);
       addBtn.hidden = true;
@@ -13652,6 +13985,7 @@ html[data-tab="lists"] #paneLists[hidden], html[data-tab="calendar"] #paneCalend
       open.removeAttribute('aria-describedby');
       doneBtn.hidden = true;
       laterBtn.hidden = true;
+      $('#heroSkip').hidden = true;
       $('#heroNudge').hidden = true;
       $('#heroFocus').hidden = true;
       heroCdFor = null;
@@ -13721,6 +14055,7 @@ html[data-tab="lists"] #paneLists[hidden], html[data-tab="calendar"] #paneCalend
   const SWIPE_LATER_SVG = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/></svg>';
   const SNOOZE_WEEK_SVG = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5l5.5 5.5L5 17.5M12.5 6.5L18 12l-5.5 5.5"/></svg>';
   const SNOOZE_PICK_SVG = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
+  const SNOOZE_SKIP_SVG = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l8 5.5-8 5.5z"/><path d="M18 6.5v11"/></svg>';
   const SNOOZE_TODAY_SVG = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg>';
   let rowTemplate = null;
   function buildRow(id) {
@@ -13831,7 +14166,7 @@ html[data-tab="lists"] #paneLists[hidden], html[data-tab="calendar"] #paneCalend
     }
     if (t.repeat) {
       const s = document.createElement('span');
-      s.textContent = `Repeats ${REPEATS[t.repeat]}`;
+      s.textContent = `Repeats ${repeatPhrase(t)}`;
       meta.append(s);
     }
     if (t.checklist.length) {
@@ -14288,6 +14623,7 @@ html[data-tab="lists"] #paneLists[hidden], html[data-tab="calendar"] #paneCalend
   $('#heroOpen').addEventListener('click', () => { if (S.heroId) openTaskSheet('edit', S.heroId); });
   $('#heroDone').addEventListener('click', e => { if (S.heroId && e.currentTarget.getAttribute('aria-disabled') !== 'true') checkOff(S.heroId); });
   $('#heroLater').addEventListener('click', () => { if (S.heroId) moveToTomorrow(S.heroId); });
+  $('#heroSkip').addEventListener('click', () => { if (S.heroId) skipTask(S.heroId); });
   $('#hero').addEventListener('animationend', () => $('#hero').classList.remove('enter'));
   $('#heroCheck').addEventListener('click', e => {
     if (!S.heroId) return;
@@ -14381,7 +14717,8 @@ html[data-tab="lists"] #paneLists[hidden], html[data-tab="calendar"] #paneCalend
   function snoozeChoices(t) {
     const tomorrow = addDays(S.today, 1);
     const week = nextMonday(S.today);
-    return { today: !!t.due && t.due < S.today, tomorrow: t.due !== tomorrow, nextweek: t.due !== week && week !== tomorrow, pick: true };
+    const skip = canSkip(t); // a repeating task skips instead of going to next week (there's no room for both on a phone)
+    return { today: !!t.due && t.due < S.today, tomorrow: t.due !== tomorrow, nextweek: t.due !== week && week !== tomorrow && !skip, pick: true, skip };
   }
   function prepSnooze(li, t) {
     const c = snoozeChoices(t);
@@ -14395,6 +14732,17 @@ html[data-tab="lists"] #paneLists[hidden], html[data-tab="calendar"] #paneCalend
       b.innerHTML = SNOOZE_TODAY_SVG;
       b.append('Today');
       li.querySelector('.swipe-later').append(b);
+    }
+    // Skip is for a repeating task only, added the same way, in Next week's place.
+    if (c.skip && !li.querySelector('[data-snooze="skip"]')) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'snooze-btn';
+      b.dataset.snooze = 'skip';
+      b.tabIndex = -1;
+      b.innerHTML = SNOOZE_SKIP_SVG;
+      b.append('Skip');
+      li.querySelector('[data-snooze="nextweek"]').before(b);
     }
     for (const b of li.querySelectorAll('[data-snooze]')) b.hidden = !c[b.dataset.snooze];
     const input = li.querySelector('.snooze-date');
@@ -14564,6 +14912,7 @@ html[data-tab="lists"] #paneLists[hidden], html[data-tab="calendar"] #paneCalend
     if (b.dataset.snooze === 'tomorrow') moveToTomorrow(id);
     else if (b.dataset.snooze === 'today') moveTask(id, S.today, 'Moved to today');
     else if (b.dataset.snooze === 'nextweek') moveTask(id, nextMonday(S.today));
+    else if (b.dataset.snooze === 'skip') skipTask(id);
   });
   // Pick date: the phone's own date picker, opened right on the choice.
   board.addEventListener('change', e => {
@@ -14873,7 +15222,7 @@ html[data-tab="lists"] #paneLists[hidden], html[data-tab="calendar"] #paneCalend
     if (dueBtn) {
       const k = dueBtn.dataset.due;
       S.sheet.due = k === 'today' ? S.today : k === 'tomorrow' ? addDays(S.today, 1) : k === 'nextweek' ? nextMonday(S.today) : null;
-      if (!S.sheet.due) { S.sheet.time = null; S.sheet.repeat = null; }
+      if (!S.sheet.due) { S.sheet.time = null; S.sheet.repeat = null; S.sheet.customOpen = false; }
       $('#taskDate').value = S.sheet.due || '';
       pickedByHand('due');
       return;
@@ -14881,6 +15230,7 @@ html[data-tab="lists"] #paneLists[hidden], html[data-tab="calendar"] #paneCalend
     const repBtn = e.target.closest('[data-repeat]');
     if (repBtn) {
       S.sheet.repeat = cleanRepeat(repBtn.dataset.repeat);
+      S.sheet.customOpen = false;
       if (S.sheet.repeat && !isYmd(S.sheet.due)) {
         S.sheet.due = S.today;
         $('#taskDate').value = S.today;
@@ -14888,6 +15238,16 @@ html[data-tab="lists"] #paneLists[hidden], html[data-tab="calendar"] #paneCalend
       } else pickedByHand('repeat');
       return;
     }
+    if (e.target.closest('#repeatCustomChip')) { setRule(r => r); return; } // opens on the repeat it has (or weekly)
+    const unitBtn = e.target.closest('[data-rc-unit]');
+    if (unitBtn) { setRule(r => (r.unit === unitBtn.dataset.rcUnit ? r : { ...r, unit: unitBtn.dataset.rcUnit, days: null })); return; }
+    const dayBtn = e.target.closest('[data-rc-day]');
+    if (dayBtn) { pickRuleDay(Number(dayBtn.dataset.rcDay)); return; }
+    const afterBtn = e.target.closest('[data-rc-after]');
+    if (afterBtn) { setRule(r => ({ ...r, after: afterBtn.dataset.rcAfter === '1' })); return; }
+    if (e.target.closest('#rcLess')) { setRule(r => ({ ...r, every: Math.max(1, r.every - 1) })); return; }
+    if (e.target.closest('#rcMore')) { setRule(r => ({ ...r, every: Math.min(99, r.every + 1) })); return; }
+    if (e.target.closest('#sheetSkip')) { submitTaskSheet({ skip: true }); return; }
     if (e.target.closest('#noTime')) {
       S.sheet.time = null;
       S.sheet.end = null;
@@ -14934,9 +15294,16 @@ html[data-tab="lists"] #paneLists[hidden], html[data-tab="calendar"] #paneCalend
   $('#taskDate').addEventListener('change', e => {
     if (!S.sheet) return;
     S.sheet.due = isYmd(e.target.value) ? e.target.value : null;
-    if (!S.sheet.due) { S.sheet.time = null; S.sheet.repeat = null; }
+    if (!S.sheet.due) { S.sheet.time = null; S.sheet.repeat = null; S.sheet.customOpen = false; }
     pickedByHand('due');
   });
+  // The number in a custom repeat, typed: it counts as it's typed, and leaving the box shows the number it came to.
+  $('#rcEvery').addEventListener('input', e => {
+    const n = Number(e.target.value.replace(/\D/g, ''));
+    if (S.sheet && Number.isInteger(n) && n >= 1 && n <= 99) setRule(r => ({ ...r, every: n }));
+  });
+  $('#rcEvery').addEventListener('change', () => { if (S.sheet) renderTaskSheet(); });
+  $('#rcEvery').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); } }); // Enter here doesn't save the task
   $('#taskTime').addEventListener('change', e => {
     const sh = S.sheet;
     if (!sh) return;

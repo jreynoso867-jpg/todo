@@ -74,7 +74,11 @@ test('on an iPhone SE: every control answers taps at least 44 points tall, and n
   await page.evaluate(() => document.querySelector('#board .task-body').click());
   await page.waitForSelector('#taskSheet.open');
   await look('A task');
+  await page.click('#repeatCustomChip'); // the custom repeat's controls
+  await page.waitForTimeout(300);
+  await look('A task, Custom repeat');
   await page.keyboard.press('Escape');
+  await page.keyboard.press('Escape'); // (a task with changes asks once before closing)
   await page.waitForTimeout(400);
   await page.evaluate(() => document.querySelector('#colorsBtn').click());
   await page.waitForSelector('#colorsSheet.open');

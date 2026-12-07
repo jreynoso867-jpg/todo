@@ -35,6 +35,9 @@ the photos inside it. It leaves out Recently deleted.
   out, and the message says which. Checked off on two copies, each made its own next one, so adding it would list it
   twice. (Before this, the live list got two such pairs; Tasks now says so, and Review lets you keep one.)
 - History and finished tasks come over. A Google Calendar link stays with the copy that made the event.
+- A custom repeat (every 3 days, Monday and Thursday, after it's done) is kept beside the plain repeat nearest to
+  it. A copy of the app from before custom repeats goes by the plain one: it shows every 3 days as Daily, and checking
+  it off there makes a plain daily next one. Its own pattern is never written over; a repeat changed there wins.
 - Loading the same file twice adds nothing the second time.
 
 **Save as a spreadsheet** (under the list) is a CSV for reading in Excel or Google Sheets. It can't be loaded back.
